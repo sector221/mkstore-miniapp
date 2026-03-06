@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MKSTORE</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Шапка -->
+        <header class="header">
+            <h1>🛍️ MKSTORE</h1>
+            <button class="menu-btn" id="menuToggle">☰</button>
+        </header>
+
+        <!-- Боковое меню -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Меню</h3>
+                <button class="close-btn" id="closeMenu">✕</button>
+            </div>
+            <div class="sidebar-menu">
+                <button class="menu-item active" data-page="catalog">
+                    <span>📱</span> Каталог
+                </button>
+                <button class="menu-item" data-page="orders">
+                    <span>📋</span> Мои заказы
+                </button>
+                <button class="menu-item" data-page="admin" id="adminMenuItem" style="display: none;">
+                    <span>⚙️</span> Админ панель
+                </button>
+                <button class="menu-item" data-page="about">
+                    <span>ℹ️</span> О нас
+                </button>
+            </div>
+        </div>
+
+        <!-- Основной контент -->
+        <main class="content" id="content">
+            <!-- Каталог -->
+            <div class="page active" id="catalogPage">
+                <h2>📱 Каталог аккаунтов</h2>
+                <div class="accounts-list" id="accountsList">
+                    <div class="loading">Загрузка...</div>
+                </div>
+            </div>
+
+            <!-- Мои заказы -->
+            <div class="page" id="ordersPage">
+                <h2>📋 Мои заказы</h2>
+                <div class="orders-list" id="ordersList">
+                    <div class="loading">Загрузка...</div>
+                </div>
+            </div>
+
+            <!-- Админ панель -->
+            <div class="page" id="adminPage">
+                <h2>⚙️ Админ панель</h2>
+                
+                <!-- Статистика -->
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="statAvailable">0</div>
+                        <div class="stat-label">В наличии</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statSold">0</div>
+                        <div class="stat-label">Продано</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statOrders">0</div>
+                        <div class="stat-label">Заказов</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statEarned">0₽</div>
+                        <div class="stat-label">Выручка</div>
+                    </div>
+                </div>
+
+                <!-- Кнопки действий -->
+                <div class="admin-actions">
+                    <button class="btn btn-primary" id="addAccountBtn">
+                        ➕ Добавить аккаунт
+                    </button>
+                    <button class="btn btn-secondary" id="refreshStatsBtn">
+                        🔄 Обновить
+                    </button>
+                </div>
+
+                <!-- Форма добавления аккаунта -->
+                <div class="add-form" id="addForm" style="display: none;">
+                    <h3>➕ Новый аккаунт</h3>
+                    <input type="text" id="accountName" placeholder="Название" class="input-field">
+                    <input type="number" id="accountPrice" placeholder="Цена" class="input-field">
+                    <textarea id="accountDesc" placeholder="Описание" class="input-field"></textarea>
+                    <button class="btn btn-success" id="saveAccountBtn">Сохранить</button>
+                    <button class="btn btn-cancel" id="cancelAddBtn">Отмена</button>
+                </div>
+
+                <!-- Список аккаунтов для админа -->
+                <h3>Управление аккаунтами</h3>
+                <div class="admin-accounts" id="adminAccountsList">
+                    <div class="loading">Загрузка...</div>
+                </div>
+            </div>
+
+            <!-- О нас -->
+            <div class="page" id="aboutPage">
+                <h2>ℹ️ О магазине</h2>
+                <div class="about-content">
+                    <p>✨ <strong>MKSTORE</strong> - лучшие Telegram аккаунты</p>
+                    <p>✅ Гарантия качества</p>
+                    <p>🔒 Безопасная сделка</p>
+                    <p>⚡ Мгновенная выдача</p>
+                    <p>💳 Оплата: карты, криптовалюта, СБП</p>
+                    <p>📞 Поддержка: @username</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Модальное окно подтверждения -->
+        <div class="modal" id="confirmModal">
+            <div class="modal-content">
+                <h3 id="modalTitle">Подтверждение</h3>
+                <p id="modalMessage"></p>
+                <div class="modal-buttons">
+                    <button class="btn btn-success" id="modalConfirm">Да</button>
+                    <button class="btn btn-cancel" id="modalCancel">Нет</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно уведомления -->
+        <div class="modal" id="notificationModal">
+            <div class="modal-content">
+                <h3 id="notifyTitle">Уведомление</h3>
+                <p id="notifyMessage"></p>
+                <button class="btn btn-primary" id="notifyClose">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
